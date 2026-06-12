@@ -1,0 +1,175 @@
+/* ===================================================
+   🌍 页面底色与容器（统一种族皮肤）
+   =================================================== */
+   page {
+    background-color: #f6f8f7; /* 与计划页保持一致的浅灰绿底色 */
+    min-height: 100vh;
+  }
+  .mine-page-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 40rpx 0;
+    box-sizing: border-box;
+  }
+  
+  /* ===================================================
+     👤 头像昵称区（绝对居中）
+     =================================================== */
+.user-hero-section {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin-bottom: 50rpx;
+      width: 100%;
+    }
+/* 🌟 核心美化：把原生的 button 搓成一个高级的圆形透光头像框 */
+.avatar-btn-container {
+  width: 180rpx !important;    /* 强行固定宽度 */
+  height: 180rpx !important;   /* 强行固定高度 */
+  border-radius: 50% !important; /* 🌟 强行变成正圆形 */
+  background-color: #ffffff !important; /* 纯白底座 */
+  padding: 8rpx !important;    /* 留出 8rpx 作为精美的白色内圈描边 */
+  box-shadow: 0 16rpx 40rpx rgba(82, 196, 26, 0.08); /* 氛围感超淡绿阴影 */
+  
+  /* Flex 居中确保里面的 image 完美填满 */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  
+  /* 🌟 极其重要：彻底抹除微信 button 自带的所有边框、内外边距默认样式 */
+  border: none !important;
+  margin: 0 auto 20rpx auto !important;
+}
+
+/* 彻底抹除原生 button 的 ::after 伪类隐藏边框，防止出现莫名其妙的黑边 */
+.avatar-btn-container::after {
+  border: none !important;
+}
+
+/* 头像图片本身 */
+.user-avatar {
+  width: 100%;
+  height: 100%;
+  border-radius: 50% !important; /* 确保图片也是完美的圆形 */
+}
+
+/* 昵称文字 */
+.user-nickname {
+  font-size: 34rpx;
+  font-weight: bold;
+  color: #1f1f1f;
+  margin-top: 10rpx;
+}
+/*昵称显示样式*/
+.user-nickname-input{
+  text-align: center;
+  width: 60%; 
+  margin: 0 auto; 
+  height: 80rpx;
+  font-size: 36rpx; 
+  font-weight: bold; 
+  color: #333333;
+}
+  
+  /* ===================================================
+     📊 🌟 核心：Grid 个人数据四宫格布局
+     =================================================== */
+  .profile-grid-container {
+    width: 690rpx;
+    display: grid; /* 开启网格布局 */
+    grid-template-columns: repeat(2, 1fr); /* 🌟 核心：分成等宽的 2 列 */
+    gap: 25rpx; /* 🌟 核心：宫格之间的间距 */
+    margin-bottom: 60rpx;
+  }
+  
+  /* 每一个独立的宫格豆腐块 */
+  .grid-item {
+    background-color: #ffffff;
+    border-radius: 28rpx;
+    padding: 35rpx 30rpx;
+    box-sizing: border-box;
+    box-shadow: 0 10rpx 28rpx rgba(0, 0, 0, 0.015);
+    border: 1rpx solid rgba(0, 0, 0, 0.02);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    height: 180rpx; /* 固定高度，确保完美的正方感 */
+  }
+  
+  .grid-label {
+    font-size: 24rpx;
+    color: #8c8c8c; /* 次要标签淡灰 */
+    font-weight: 500;
+  }
+  
+  /* 数据与单位横向排列 */
+  .grid-value-box {
+    display: flex;
+    align-items: baseline; /* 确保数字基线和单位对齐 */
+  }
+  
+  /* 宫格内的动态输入框 */
+  .grid-input {
+    font-size: 44rpx;
+    font-weight: bold;
+    color: #262626;
+    width: 140rpx;
+    height: 60rpx;
+    transition: all 0.2s ease;
+  }
+  
+  /* 🌟 大厂交互细节：处于编辑状态时的输入框样式（亮起精致的薄荷绿底色和下划线） */
+  .input-active {
+    color: #52c41a !important; 
+    border-bottom: 2rpx solid #52c41a;
+    background-color: rgba(82, 196, 26, 0.03);
+    border-radius: 4rpx;
+    padding: 0 6rpx;
+  }
+  
+  /* picker 占位专门微调 */
+  .picker-view {
+    width: 200rpx;
+    line-height: 60rpx;
+  }
+  
+  .grid-unit {
+    font-size: 24rpx;
+    color: #bfbfbf;
+    margin-left: 6rpx;
+    font-weight: bold;
+  }
+  
+  /* ===================================================
+     🛠️ 底部操作按钮
+     =================================================== */
+  .action-btn-area {
+    width: 690rpx;
+  }
+  .edit-profile-btn {
+    width: 100% !important;
+    height: 96rpx;
+    line-height: 96rpx;
+    /* 默认是高级的白底淡绿描边风格 */
+    background-color: #ffffff;
+    color: #52c41a;
+    border: 2rpx solid rgba(82, 196, 26, 0.4);
+    border-radius: 50rpx;
+    font-size: 30rpx;
+    font-weight: bold;
+    box-shadow: 0 8rpx 20rpx rgba(82, 196, 26, 0.05);
+    transition: all 0.2s ease;
+  }
+  .edit-profile-btn:active {
+    transform: scale(0.97);
+    opacity: 0.85;
+  }
+  
+  /* 🌟 当进入保存模式时，按钮一键黑化/绿化成实心深色，仪式感拉满 */
+  .save-mode {
+    background: linear-gradient(135deg, #52c41a 0%, #239e12 100%) !important;
+    color: #ffffff !important;
+    border: none !important;
+    box-shadow: 0 12rpx 30rpx rgba(82, 196, 26, 0.25) !important;
+  }

@@ -1,0 +1,174 @@
+/* 页面底色 */
+page {
+  background-color: #f7f8fa;
+}
+
+/* 整体居中布局 */
+.container {
+  padding: 30rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* 发布大卡片 */
+.publish-card {
+  width: 100%;
+  box-sizing: border-box;
+  background: #ffffff;
+  border-radius: 20rpx; 
+  padding: 24rpx; 
+  margin-bottom: 30rpx;
+  box-shadow: 0 4rpx 20rpx rgba(0, 0, 0, 0.03);
+}
+
+/* 图片上传区域 */
+.image-section {
+  width: 100%;
+  height: 260rpx; 
+  background: #f8f9fa;
+  border-radius: 12rpx;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  margin-bottom: 24rpx;
+  overflow: hidden;
+  border: 2rpx dashed #dce0e5; 
+}
+
+/* 有图时隐藏虚线 */
+.image-section:has(.preview-img) {
+  border: none;
+}
+
+.preview-img {
+  width: 100%;
+  height: 100%;
+}
+
+/* 上传占位提示 */
+.upload-placeholder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  color: #b0b4b8;
+  font-size: 26rpx;
+}
+
+.plus-sign {
+  font-size: 50rpx; 
+  line-height: 1;
+  color: #b0b4b8;
+  margin-bottom: 6rpx;
+}
+
+/* 删除按钮定位 */
+.delete-icon {
+  position: absolute;
+  top: 12rpx;
+  right: 12rpx;
+  background: #ffffff;
+  border-radius: 50%;
+  z-index: 10;
+}
+
+/* 简介与时间行 */
+.info-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12rpx; 
+}
+
+.info-label {
+  font-size: 28rpx; 
+  font-weight: bold;
+  color: #333333;
+}
+
+.info-time {
+  font-size: 24rpx;
+  color: #aaa;
+}
+
+/* 文本输入框 */
+.input-area {
+  width: 100%;
+  box-sizing: border-box;
+  height: 130rpx; 
+  background: #fbfbfc;
+  border: 1px solid #edf0f2; 
+  border-radius: 12rpx;
+  padding: 16rpx 20rpx;
+  font-size: 26rpx; 
+  color: #333333;
+}
+
+/* 胶囊形提交按钮 */
+.submit-btn {
+  width: 50% !important; 
+  background: linear-gradient(135deg, #07c160 0%, #05a652 100%); 
+  color: #ffffff;
+  border-radius: 50rpx; 
+  font-size: 28rpx; 
+  font-weight: 500;
+  padding: 14rpx 0; 
+  margin-bottom: 40rpx;
+  box-shadow: 0 8rpx 20rpx rgba(7, 193, 96, 0.3); 
+  letter-spacing: 2rpx; 
+}
+
+/* 下方列表容器 */
+.list-container {
+  width: 100%;
+}
+
+/* 冰蓝色列表卡片 */
+.card {
+  background: linear-gradient(135deg, #cbe3fc 0%, #f0f7ff 100%);
+  border-radius: 16rpx;
+  padding: 24rpx;
+  display: flex;
+  margin-bottom: 24rpx;
+  box-shadow: 0 4rpx 16rpx rgba(203, 227, 252, 0.5); 
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  box-sizing: border-box;
+}
+
+/* 卡片左侧图片 */
+.card-img {
+  width: 160rpx;
+  height: 160rpx;
+  border-radius: 12rpx;
+  flex-shrink: 0;
+  box-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.05);
+}
+
+/* 卡片右侧内容 */
+.card-content {
+  margin-left: 24rpx;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+/* 描述文字截断 */
+.card-desc {
+  font-size: 28rpx;
+  color: #444444;
+  line-height: 1.5;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  overflow: hidden;
+}
+
+/* 卡片底部时间 */
+.card-time {
+  font-size: 24rpx;
+  color: #888888;
+  text-align: right;
+  margin-top: 10rpx;
+}

@@ -1,0 +1,55 @@
+{
+  "pages": [
+    "pages/main/main",
+    "pages/note/note",
+    "pages/mine/mine",
+    "pages/plan/plan",
+    "pages/login/login",
+    "pages/intake-detail/intake-detail"
+
+  ],  
+  "requiredPrivateInfos": [
+    "getLocation",
+    "chooseAddress",
+    "choosePoi"
+  ],
+  "permission": {
+    "scope.userLocation": {
+      "desc": "你的位置信息将用于小程序天气功能"
+    }
+  },
+  "window": {
+    "backgroundColor": "#F6F6F6",
+    "backgroundTextStyle": "light",
+    "navigationBarBackgroundColor": "#f4f4f4",
+    "navigationBarTitleText": "健康生活管理助手",
+    "navigationBarTextStyle": "black"
+  },
+  "tabBar": {
+    "color": "#8a8a8a",
+    "selectedColor": "#52c41a",
+    "borderStyle": "white",
+    "backgroundColor": "#ffffff",
+    "list": [
+      {
+        "pagePath": "pages/main/main",
+        "text": "首页"
+      },
+      {
+        "pagePath": "pages/plan/plan",
+        "text": "运动计划"
+      },
+      {
+        "pagePath": "pages/note/note",
+        "text": "日常记录"
+      },
+      {
+        "pagePath": "pages/mine/mine",
+        "text": "我的"
+      }
+    ]
+  },
+  "sitemapLocation": "sitemap.json",
+  "style": "v2",
+  "lazyCodeLoading": "requiredComponents"
+}

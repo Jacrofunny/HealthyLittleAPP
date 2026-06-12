@@ -1,0 +1,36 @@
+<view class="container">
+  
+  <view class="publish-card">
+    
+    <view class="image-section" bindtap="chooseImage">
+      <image wx:if="{{tempImagePath}}" src="{{tempImagePath}}" mode="aspectFill" class="preview-img"></image>
+      <view wx:else class="upload-placeholder">
+        <text class="plus-sign">+</text>
+        <text>选择图片</text>
+      </view>
+      <icon wx:if="{{tempImagePath}}" type="clear" size="24" color="#ff4d4f" class="delete-icon" catchtap="clearImage"></icon>
+    </view>
+
+    <view class="info-header">
+      <text class="info-label">简介：</text>
+      <text class="info-time">{{currentTime}}</text>
+    </view>
+
+    <textarea class="input-area" placeholder="请输入这张图片的简介..." value="{{desc}}" bindinput="onInput" maxlength="100"></textarea>
+  </view>
+
+  <button class="submit-btn" bindtap="submitLog">添加新卡片</button>
+
+  <view class="list-container">
+    <block wx:if="{{logList.length > 0}}">
+      <view class="card" wx:for="{{logList}}" wx:key="_id">
+        <image class="card-img" src="{{item.imageUrl}}" mode="aspectFill"></image>
+        <view class="card-content">
+          <text class="card-desc">{{item.info}}</text>
+          <text class="card-time">{{item.createTime}}</text>
+        </view>
+      </view>
+    </block>
+  </view>
+
+</view>

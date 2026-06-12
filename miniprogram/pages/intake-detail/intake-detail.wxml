@@ -1,0 +1,65 @@
+<view class="intake-page">
+
+<view class="total-header-card">
+  <text class="header-title">今日已摄入</text>
+  <view class="total-num-box">
+    <text class="total-num">{{totalCalorie}}</text>
+    <text class="total-unit">kcal</text>
+  </view>
+</view>
+
+<view class="add-form-container">
+  <view class="form-title">➕ 记录一笔饮食</view>
+  
+  <view class="input-group">
+    <text class="input-label">选择食物</text>
+    <picker bindchange="onFoodChange" value="{{foodIndex}}" range="{{foodRange}}" class="form-picker-box">
+      <view class="form-picker-view {{foodIndex === -1 ? 'placeholder-color' : ''}}">
+        {{foodIndex === -1 ? '👉 点击挑选今天吃了什么' : foodRange[foodIndex]}}
+      </view>
+    </picker>
+  </view>
+
+  <view class="input-group">
+    <text class="input-label">食用重量 (g)</text>
+    <input 
+      class="form-input" 
+      type="number" 
+      placeholder="请输入吃了多少克，如：200" 
+      value="{{foodWeight}}" 
+      bindinput="onInputWeight" 
+    />
+  </view>
+
+  <button class="add-btn" bindtap="addFoodRecord">加入今日饮食清单</button>
+</view>
+
+<view class="history-list-container">
+  <view class="list-title">🥑 今日饮食清单</view>
+  
+  <block wx:if="{{foodList.length === 0}}">
+    <view class="empty-tip">今天还没有记录饮食哦，快去添加吧~</view>
+  </block>
+  
+  <block wx:else>
+    <scroll-view scroll-y class="food-scroll-view">
+      <view class="food-item-row" wx:for="{{foodList}}" wx:key="index">
+        <view class="food-info">
+          <text class="food-name">{{item.name}}</text>
+          <text class="food-time">🕒 {{item.time}}</text>
+        </view>
+        <view class="food-calorie-tag">
+          <text class="+num">+{{item.calorie}}</text>
+          <text class="unit">kcal</text>
+          <view class="delete-icon" bindtap="deleteFoodItem" data-index="{{index}}">✕</view>
+        </view>
+      </view>
+    </scroll-view>
+  </block>
+</view>
+
+<view class="bottom-save-area">
+  <button class="save-all-btn" bindtap="saveAndSyncToCloud">💾 保存并同步到首页</button>
+</view>
+
+</view>

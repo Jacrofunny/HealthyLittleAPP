@@ -1,0 +1,98 @@
+<view class="plan-page-container">
+
+<view class="top-overview-box">
+  <view class="weekly-circle-progress" style="--weekPercent: {{weekProgressPercent}};">
+    <view class="weekly-circle-inner">
+      <view class="weekly-circle-content">
+        <text class="runner-icon">🏃‍♂️</text>
+        <text class="percent-text">{{weekProgressPercent}}%</text>
+        <text class="percent-sub">本周达标</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="goal-summary-bar">
+    <view class="goal-item-left">
+      <picker mode="selector" range="{{planTimeRange}}" value="{{planTimeIndex}}" bindchange="onplanTimeChange">
+        <text class="goal-label">🎯 本周目标：</text>
+        <text class="goal-val">{{targetWeekTime}}分钟</text>
+      </picker>
+    </view>
+
+    <view class="goal-divider"></view>
+    
+    <view class="goal-item-right">
+      <picker mode="selector" range="{{stepsRange}}" value="{{stepSelectIndex}}" bindchange="onplanStepsChange">
+        <text class="goal-label">🏃 步数：</text>
+        <text class="goal-val">{{targetSteps}}步</text>
+      </picker>
+    </view>
+  </view>
+</view> <view class="plan-today-container">
+  <picker mode="selector" range="{{durationRange}}" value="{{durationIndex}}" bindchange="onDurationChange">
+    <view class="today-record">
+      <text class="record-content">⌚️\n记录时长</text>
+    </view>
+  </picker>
+
+  <view class="today-progress">
+    <view class="rect-bar-item">
+      <view class="bar-header" bindtap="getCurrentSteps">
+        <text class="bar-title">🏃‍♀️ 今日步数</text>
+        <text class="bar-num">{{currentSteps}} / {{targetSteps}} 步</text>
+      </view>
+      <progress percent="{{(currentSteps/targetSteps)<1?(currentSteps*100/targetSteps):100}}" stroke-width="6" radius="3" activeColor="#1890ff" backgroundColor="#f0f0f0" active="true" />
+    </view>
+    
+    <view class="rect-bar-item">
+      <view class="bar-header">
+        <text class="bar-title">⏰ 今日运动时长</text>
+        <text class="bar-num">{{currentDuration}} / {{targetDuration}} 分钟</text>
+      </view>
+      <progress percent="{{(currentDuration/targetDuration)<1?(currentDuration*100/targetDuration):100}}" stroke-width="6" radius="3" activeColor="#52c41a" backgroundColor="#f0f0f0" active="true" />
+    </view>
+  </view>
+</view>
+
+<view class="swiper-section-title">📅 本周每日运动排表</view>
+
+<swiper class="plan-swiper" current="{{currentDayIndex}}" indicator-dots="true" indicator-active-color="#52c41a" indicator-color="rgba(0,0,0,0.06)">
+  <swiper-item wx:for="{{weeklyPlanList}}" wx:key="weekDay">
+    <view class="swiper-card">
+      
+      <view class="card-header">
+        <view class="header-left">
+          <text class="card-icon">{{item.icon}}</text>
+          <text class="card-weekday">{{item.weekDay}}</text>
+          <text class="today-badge" wx:if="{{index === currentDayIndex}}">今日</text>
+        </view>
+        <text class="card-type">{{item.type}}</text>
+      </view>
+
+      <view class="card-body">
+        <view class="data-item">
+          <text class="data-val">{{item.steps}}</text>
+          <text class="data-unit">挑战步数</text>
+        </view>
+        <view class="data-divider-line"></view>
+        <view class="data-item">
+          <text class="data-val">{{item.duration > 0 ? item.duration : '--'}}</text>
+          <text class="data-unit">建议时长(分钟)</text>
+        </view>
+      </view>
+
+      <view class="card-footer">
+        <view class="sports-row">
+          <text class="section-label">推荐运动：</text>
+          <view class="tags-container">
+            <text class="sport-tag-item" wx:for="{{item.sports}}" wx:for-item="sport" wx:key="*this">{{sport}}</text>
+          </view>
+        </view>
+        <view class="coach-say-text">💬 {{item.coachTip}}</view>
+      </view>
+
+    </view>
+  </swiper-item>
+</swiper>
+
+</view>

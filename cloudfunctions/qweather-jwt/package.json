@@ -1,0 +1,9 @@
+{
+  "name": "qweather-jwt",
+  "version": "1.0.0",
+  "description": "和风天气JWT生成",
+  "main": "index.js",
+  "dependencies": {
+    "jose": "^5.10.0"
+  }
+}

@@ -1,0 +1,66 @@
+<view class="mine-page-container">
+
+  <view class="user-hero-section">
+  <button 
+    class="avatar-btn-container" 
+    open-type="chooseAvatar" 
+    bindchooseavatar="onChooseAvatar"
+  >
+    <image class="user-avatar" src="{{userInfo.avatarUrl || '/images/default-avatar.png'}}" mode="aspectFill"></image>
+  </button>
+  
+  <input 
+  class="user-nickname-input" 
+  type="nickname" 
+  placeholder="点击输入/点击授权昵称" 
+  value="{{userInfo.nickName}}" 
+  bindchange="onInputNickname"
+/>
+</view>
+
+<view class="profile-grid-container">
+  
+  <view class="grid-item">
+    <text class="grid-label">📐 身高</text>
+    <view class="grid-value-box">
+      <input class="grid-input {{isEditing ? 'input-active' : ''}}" value="{{userInfo.height}}" disabled="{{!isEditing}}" type="number" bindinput="onInputHeight" />
+      <text class="grid-unit">cm</text>
+    </view>
+  </view>
+
+  <view class="grid-item">
+    <text class="grid-label">⚖️ 体重</text>
+    <view class="grid-value-box">
+      <input class="grid-input {{isEditing ? 'input-active' : ''}}" value="{{userInfo.weight}}" disabled="{{!isEditing}}" type="number" bindinput="onInputWeight" />
+      <text class="grid-unit">kg</text>
+    </view>
+  </view>
+
+  <view class="grid-item">
+    <text class="grid-label">🎂 年龄</text>
+    <view class="grid-value-box">
+      <input class="grid-input {{isEditing ? 'input-active' : ''}}" value="{{userInfo.age}}" disabled="{{!isEditing}}" type="number" bindinput="onInputAge" />
+      <text class="grid-unit">岁</text>
+    </view>
+  </view>
+
+  <view class="grid-item">
+    <text class="grid-label">🧬 性别</text>
+    <view class="grid-value-box">
+      <picker bindchange="onGenderChange" value="{{genderIndex}}" range="{{genderRange}}" disabled="{{!isEditing}}">
+        <view class="grid-input picker-view {{isEditing ? 'input-active' : ''}}">
+          {{userInfo.gender || '未设置'}}
+        </view>
+      </picker>
+    </view>
+  </view>
+
+</view>
+
+<view class="action-btn-area">
+  <button class="edit-profile-btn {{isEditing ? 'save-mode' : ''}}" bindtap="toggleEditMode">
+    {{isEditing ? '💾 保存健康档案' : '⚙️ 编辑个人数据'}}
+  </button>
+</view>
+
+</view>

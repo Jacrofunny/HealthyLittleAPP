@@ -1,0 +1,97 @@
+<view class="weather-card">
+
+<view class="top-bar">
+  <text class="city-name">{{weatherData.city.adm2}}-{{weatherData.city.district}}</text>
+  <view class="search-box" bindtap="getWeather">
+    <text class="placeholder">获取定位</text>
+    <text class="icon-search">📍</text> 
+  </view>
+</view>
+
+<view class="main-info">
+  <view class="temp-section">
+    <text class="temp-num">{{weatherData.temp}}</text>
+    <text class="temp-unit">°</text>
+  </view>
+  <view class="weather-section">
+    <text class="weather-content">{{weatherData.weather}}</text>
+  </view>
+  <image class="weather-icon" src="/images/cloud.png" mode="aspectFit"></image>
+</view>
+
+<view class="sub-info">
+  <text>{{weatherData.winddir}} {{weatherData.windscale}} 级</text>
+  <text>湿度 {{weatherData.humidity}}%</text>
+  <text>气压 {{weatherData.pressure}}Pa</text>
+</view>
+
+<view class="advice">
+  <text class="advTitle">运动建议:</text>
+  <text class="advText">{{weatherData.advice}}</text>
+</view>
+</view>
+
+<view class="card data-card">
+<view class="card-title">📊 今日数据</view>
+
+<view class="dashboard-box">
+  
+  <view class="left-circle-area">
+    <view class="circle-progress-wrapper">
+      <view class="circle-progress" style="--percent: {{sportData.progressPercent}};">
+        
+        <view class="circle-inner">
+          <view class="circle-content">
+            <text class="circle-number">{{sportData.homeCurrentSteps}}</text>
+            <text class="circle-label">今日步数</text>
+          </view>
+        </view>
+
+      </view>
+    </view>
+  </view>
+
+  <view class="right-bars-area">
+    
+    <view class="rect-bar-item cal-in" bindtap="toCalorieRecord">
+      <view class="bar-header">
+        <text class="bar-title">🍎 摄入卡路里</text>
+        <text class="bar-num">{{calorieData.intake}} / {{calorieData.advIntake}} kcal</text>
+      </view>
+      <progress percent="{{(calorieData.intake/calorieData.advIntake)<1?(calorieData.intake*100/calorieData.advIntake):100}}" stroke-width="6" radius="3" activeColor="#ff9c6e" backgroundColor="#f0f0f0" active="true" />
+    </view>
+
+    <view class="rect-bar-item cal-out" bindtap="navigateToPlan">
+      <view class="bar-header">
+        <text class="bar-title">🔥 消耗卡路里</text>
+        <text class="bar-num">{{calorieData.burned}} / {{calorieData.advConsume}} kcal</text>
+      </view>
+      <progress percent="{{(calorieData.burned/calorieData.advConsume)<1?(calorieData.burned*100/calorieData.advConsume):100}}" stroke-width="6" radius="3" activeColor="#52c41a" backgroundColor="#f0f0f0" active="true" />
+    </view>
+    
+  </view> 
+</view> 
+</view>
+
+<view class="card tips-card">
+
+<view class="tips-header">
+  <view class="tips-title-box">
+    <text class="tips-icon">💡</text>
+    <text class="tips-main-title">健康饮食小贴士</text>
+  </view>
+  <text class="refresh-btn" bindtap="getTips">换一换 🔄</text>
+</view>
+
+<view class="tips-body" wx:if="{{tipData}}">
+  <view class="tips-left-content">
+    <view class="tip-subject">
+      <text class="subject-tag">{{tipData.category}}</text>
+      <text class="subject-title">{{tipData.title}}</text>
+    </view>
+    <view class="tip-text">{{tipData.content}}</view>
+  </view>
+  
+  <view class="tips-right-status">🥗</view>
+</view>
+</view>

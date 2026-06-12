@@ -1,0 +1,148 @@
+/* 全局背景渐变 */
+page {
+  background: linear-gradient(135deg, #f2f7fd 0%, #ffffff 100%);
+  height: 100vh;
+}
+
+/* 外层容器布局 */
+.container {
+  padding: 50rpx 40rpx;
+  display: flex;
+  flex-direction: column;
+}
+
+/* 顶部标题区 */
+.header {
+  margin-top: 20rpx;
+  margin-bottom: 50rpx;
+}
+
+.title {
+  font-size: 48rpx;
+  font-weight: bold;
+  color: #2c3e50;
+  display: block;
+  margin-bottom: 12rpx;
+}
+
+.subtitle {
+  font-size: 26rpx;
+  color: #7f8c8d;
+}
+
+/* 通用卡片样式 */
+.card {
+  background: #ffffff;
+  border-radius: 24rpx;
+  box-shadow: 0 6rpx 24rpx rgba(0, 0, 0, 0.04);
+  margin-bottom: 30rpx; 
+}
+
+/* 1. 名片卡片 */
+.profile-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 40rpx 0;
+}
+
+/* 头像按钮样式 */
+.avatar-btn {
+  width: 150rpx !important; 
+  height: 150rpx !important;
+  padding: 0 !important;
+  border-radius: 50%;
+  background: #f0f0f0;
+  position: relative;
+  overflow: visible;
+  margin-bottom: 30rpx;
+}
+
+.avatar-img {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+}
+
+/* 头像编辑标签 */
+.avatar-edit-tag {
+  position: absolute;
+  bottom: -6rpx;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #07c160;
+  color: #fff;
+  font-size: 20rpx;
+  padding: 4rpx 16rpx;
+  border-radius: 20rpx;
+  white-space: nowrap;
+  border: 4rpx solid #fff; 
+}
+
+.nickname-input {
+  width: 60%;
+  text-align: center;
+  height: 70rpx;
+  background: #f7f9fa;
+  border-radius: 35rpx;
+  font-size: 28rpx;
+  color: #333;
+}
+
+/* 2. 身体数据四宫格 */
+.data-card {
+  padding: 30rpx;
+  margin-bottom: 60rpx;
+}
+
+.grid-container {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+}
+
+.grid-item {
+  width: 48%; 
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: 24rpx;
+}
+
+.grid-item:nth-last-child(1),
+.grid-item:nth-last-child(2) {
+  margin-bottom: 0;
+}
+
+.label {
+  font-size: 26rpx;
+  color: #7f8c8d;
+  margin-bottom: 12rpx;
+}
+
+/* 统一输入框外观 */
+.grid-input {
+  width: 100%;
+  box-sizing: border-box;
+  text-align: center;
+  height: 80rpx;
+  line-height: 80rpx; 
+  background: #f7f9fa;
+  border-radius: 16rpx;
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #2c3e50;
+}
+
+/* 登录按钮 */
+.login-btn {
+  width: 100% !important;
+  background: linear-gradient(135deg, #07c160 0%, #05a652 100%);
+  color: #ffffff;
+  border-radius: 50rpx;
+  font-size: 32rpx;
+  font-weight: 500;
+  padding: 22rpx 0;
+  box-shadow: 0 8rpx 20rpx rgba(7, 193, 96, 0.25);
+  letter-spacing: 2rpx;
+}

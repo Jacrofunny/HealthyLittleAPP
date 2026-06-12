@@ -1,0 +1,382 @@
+/* plan.wxss */
+
+/* 页面总容器 */
+.plan-page-container {
+  min-height: 100vh;
+  background-color: #f6f8f7;
+  padding: 30rpx;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* 顶部概览总外壳 */
+.top-overview-box {
+  width: 690rpx;
+  background: linear-gradient(135deg, #e6f7ff 0%, #f6ffed 100%);
+  border-radius: 32rpx;
+  padding: 40rpx 30rpx 30rpx 30rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  box-shadow: 0 16rpx 40rpx rgba(82, 196, 26, 0.08);
+}
+
+/* 周进度圆环 */
+.weekly-circle-progress {
+  width: 260rpx;
+  height: 260rpx;
+  border-radius: 50% !important;
+  background: conic-gradient(#52c41a calc(var(--weekPercent) * 1%), #e8e8e8 0);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: 35rpx;
+}
+
+/* 圆环内圈遮罩 */
+.weekly-circle-inner {
+  width: 224rpx; 
+  height: 224rpx;
+  background-color: #ffffff;
+  border-radius: 50% !important;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  box-shadow: inset 0 2rpx 10rpx rgba(0,0,0,0.02); 
+}
+
+/* 圆环中心内容 */
+.weekly-circle-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* 运动图标 */
+.runner-icon {
+  font-size: 46rpx;
+  margin-bottom: 4rpx;
+}
+
+/* 百分比数字文本 */
+.percent-text {
+  font-size: 48rpx;
+  font-weight: bold;
+  color: #eb3c2f; 
+  line-height: 1.1;
+}
+
+/* 百分比副标题 */
+.percent-sub {
+  font-size: 20rpx;
+  color: #8c8c8c; 
+  margin-top: 6rpx;
+  letter-spacing: 2rpx;
+}
+
+/* 目标数据总包裹栏 */
+.goal-summary-bar {
+  width: 100%;
+  height: 80rpx;
+  background-color: rgba(255, 255, 255, 0.65); 
+  border: 1rpx solid rgba(82, 196, 26, 0.15); 
+  border-radius: 16rpx;
+  display: flex;
+  justify-content: space-between; 
+  align-items: center;
+  padding: 0 30rpx; 
+  box-sizing: border-box;
+}
+
+/* 单个目标信息项 */
+.goal-item {
+  display: flex;
+  align-items: center;
+  flex: 1; 
+  justify-content: center; 
+  white-space: nowrap; 
+}
+
+/* 目标项目标签 */
+.goal-label {
+  font-size: 24rpx;
+  color: #595959; 
+}
+
+/* 目标项目数值 */
+.goal-val {
+  font-size: 26rpx;
+  font-weight: bold;
+  color: #595959; 
+}
+
+/* 中间垂直分割线 */
+.goal-divider {
+  width: 2rpx;
+  height: 30rpx;
+  border-left: 2rpx solid rgba(0, 0, 0, 0.06); 
+  flex-shrink: 0; 
+}
+
+/* 左侧数据网格 */
+.goal-item-left {
+  width: 48%;
+  display: flex;
+  justify-content: center; 
+  align-items: center;
+  text-align: center;      
+}
+
+/* 右侧数据网格 */
+.goal-item-right {
+  width: 48%;
+  display: flex;
+  justify-content: center; 
+  align-items: center;
+  text-align: center;      
+}
+
+/* 中间板块总外壳 */
+.plan-today-container {
+  width: 750rpx;
+  background: linear-gradient(135deg, #e6f7ff 0%, #ffffff 100%); 
+  border-radius: 32rpx;
+  padding: 35rpx 30rpx;
+  box-sizing: border-box;
+  box-shadow: 0 12rpx 36rpx rgba(24, 144, 255, 0.04); 
+  margin-bottom: 30rpx;
+  display: flex;
+  align-items: center; 
+}
+
+/* 记录时长按钮 */
+.today-record {
+  width: 140rpx;
+  height: 140rpx;
+  background: #f6ffed; 
+  border: 2rpx solid rgba(82, 196, 26, 0.4); 
+  border-radius: 50% !important;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  box-shadow: 0 4rpx 12rpx rgba(82, 196, 26, 0.08); 
+  transition: all 0.2s ease;
+  flex-shrink: 0;
+}
+
+/* 按钮点击态 */
+.today-record:active {
+  transform: scale(0.94);
+  background-color: #e6f7ff; 
+}
+
+/* 按钮内容文本 */
+.record-content {
+  font-size: 22rpx;
+  color: #239e12; 
+  font-weight: bold;
+  text-align: center;
+  line-height: 1.3;
+}
+
+/* 右侧进度栏容器 */
+.today-progress {
+  flex: 1;
+  margin-left: 35rpx; 
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: 150rpx; 
+}
+
+/* 条形进度槽包装 */
+.rect-bar-item {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+/* 进度条头部排版 */
+.bar-header {
+  display: flex;
+  justify-content: space-between; 
+  align-items: center;
+  margin-bottom: 12rpx; 
+}
+
+/* 进度条标题 */
+.bar-title {
+  font-size: 24rpx;
+  color: #434343; 
+  font-weight: 500;
+}
+
+/* 进度条数字 */
+.bar-num {
+  font-size: 22rpx;
+  color: #8c8c8c; 
+  font-weight: bold;
+}
+
+/* 轮播区域大标题 */
+.swiper-section-title {
+  width: 690rpx;
+  font-size: 28rpx;
+  font-weight: bold;
+  color: #262626;
+  margin: 25rpx 0 15rpx 10rpx; 
+  align-self: flex-start; 
+}
+
+/* 轮播主容器组件 */
+.plan-swiper {
+  width: 690rpx;
+  height: 480rpx;
+  margin-bottom: 40rpx;
+}
+
+/* 独立计划卡片 */
+.swiper-card {
+  width: 100%;
+  height: 420rpx; 
+  background: linear-gradient(135deg, #ffffff 65%, #f6ffed 100%);
+  border-radius: 32rpx;
+  padding: 35rpx 35rpx;
+  box-sizing: border-box;
+  box-shadow: 0 12rpx 32rpx rgba(82, 196, 26, 0.04);
+  border: 1rpx solid rgba(82, 196, 26, 0.1); 
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+/* 卡片头部布局 */
+.card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+/* 头边左侧元素 */
+.header-left {
+  display: flex;
+  align-items: center;
+}
+
+/* 卡片类别图标 */
+.card-icon { 
+  font-size: 36rpx; 
+  margin-right: 8rpx; 
+}
+
+/* 卡片星期文本 */
+.card-weekday { 
+  font-size: 30rpx; 
+  font-weight: bold; 
+  color: #1f1f1f; 
+}
+
+/* 今日识别标签 */
+.today-badge {
+  font-size: 18rpx;
+  background-color: #ff4d4f; 
+  color: #ffffff;
+  padding: 2rpx 10rpx;
+  border-radius: 6rpx;
+  margin-left: 12rpx;
+  font-weight: bold;
+}
+
+/* 卡片类别描述 */
+.card-type { 
+  font-size: 22rpx; 
+  color: #8c8c8c; 
+  font-weight: 500; 
+}
+
+/* 卡片中部数据体 */
+.card-body {
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  background-color: rgba(255, 255, 255, 0.6); 
+  padding: 24rpx 0;
+  border-radius: 20rpx;
+  border: 1rpx solid rgba(0, 0, 0, 0.02);
+}
+
+/* 数据展示列 */
+.data-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* 数据主要数值 */
+.data-val { 
+  font-size: 48rpx; 
+  font-weight: bold; 
+  color: #1890ff; 
+  line-height: 1.1; 
+}
+
+/* 数据计量单位 */
+.data-unit { 
+  font-size: 22rpx; 
+  color: #8c8c8c; 
+  margin-top: 6rpx; 
+}
+
+/* 数据垂直内隔线 */
+.data-divider-line { 
+  width: 2rpx; 
+  height: 50rpx; 
+  background-color: #ededed; 
+}
+
+/* 卡片底部边栏 */
+.card-footer {
+  display: flex;
+  flex-direction: column;
+  border-top: 2rpx dashed #f0f0f0; 
+  padding-top: 15rpx;
+}
+
+/* 运动推荐行排版 */
+.sports-row {
+  display: flex;
+  align-items: center;
+  margin-bottom: 12rpx;
+}
+
+/* 栏目分类名称 */
+.section-label {
+  font-size: 22rpx;
+  color: #8c8c8c;
+  width: 120rpx;
+}
+
+/* 标签弹性容器 */
+.tags-container {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+
+.sport-tag-item {
+  font-size: 22rpx; 
+  background-color: rgba(82, 196, 26, 0.08); 
+  color: #52c41a; 
+  padding: 4rpx 18rpx; 
+  border-radius: 50rpx; 
+  margin-right: 12rpx; 
+  font-weight: bold;
+}
+
+.coach-say-text { 
+  font-size: 22rpx; 
+  color: #7a7a7a; 
+  font-style: italic; 
+}

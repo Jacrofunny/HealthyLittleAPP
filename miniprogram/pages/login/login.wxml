@@ -1,0 +1,44 @@
+<view class="container">
+  <view class="header">
+    <text class="title">登录</text>
+    <text class="subtitle">未登录，请完善您的个人信息</text>
+  </view>
+
+  <view class="card profile-card">
+    <button class="avatar-btn" open-type="chooseAvatar" bindchooseavatar="onChooseAvatar">
+      <image class="avatar-img" src="{{avatarUrl || '/images/avatar.png'}}" mode="aspectFill"></image>
+      <view class="avatar-edit-tag">点击设置</view>
+    </button>
+    <input type="nickname" class="nickname-input" placeholder="请输入昵称" bindblur="onInputNickname" />
+  </view>
+
+  <view class="card data-card">
+    <view class="grid-container">
+      
+      <view class="grid-item">
+        <text class="label">身高 (cm)</text>
+        <input type="number" class="grid-input" placeholder="例: 175" bindinput="onInputHeight" />
+      </view>
+
+      <view class="grid-item">
+        <text class="label">体重 (kg)</text>
+        <input type="digit" class="grid-input" placeholder="例: 65" bindinput="onInputWeight" />
+      </view>
+
+      <view class="grid-item">
+        <text class="label">年龄 (岁)</text>
+        <input type="number" class="grid-input" placeholder="例: 24" bindinput="onInputAge" />
+      </view>
+
+      <view class="grid-item">
+        <text class="label">性别</text>
+        <picker mode="selector" range="{{genderRange}}" bindchange="onGenderChange">
+          <view class="grid-input picker-text">{{gender}}</view>
+        </picker>
+      </view>
+
+    </view>
+  </view>
+
+  <button class="login-btn" bindtap="handleLogin">登录</button>
+</view>

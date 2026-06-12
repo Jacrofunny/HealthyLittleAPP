@@ -1,0 +1,275 @@
+/* intake-detail.wxss */
+
+/* 页面容器底色 */
+page {
+  background-color: #f6f8f7;
+  min-height: 100vh;
+}
+
+/* 页面主包裹器 */
+.intake-page {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 30rpx 0 180rpx 0; 
+  box-sizing: border-box;
+}
+
+/* 能量大看板 */
+.total-header-card {
+  width: 690rpx;
+  background: linear-gradient(135deg, #ff7875 0%, #ff4d4f 100%); 
+  border-radius: 32rpx;
+  padding: 45rpx 40rpx;
+  box-sizing: border-box;
+  color: #ffffff;
+  box-shadow: 0 16rpx 36rpx rgba(255, 77, 79, 0.18);
+  margin-bottom: 35rpx;
+}
+
+/* 看板小标题 */
+.header-title { 
+  font-size: 26rpx; 
+  opacity: 0.85; 
+  letter-spacing: 1rpx;
+}
+
+/* 能量数字外框 */
+.total-num-box { 
+  display: flex; 
+  align-items: baseline; 
+  margin-top: 12rpx; 
+}
+
+/* 能量大数字 */
+.total-num { 
+  font-size: 72rpx; 
+  font-weight: bold; 
+  font-family: "DIN Alternate", Arial, sans-serif; 
+}
+
+/* 能量单位文本 */
+.total-unit { 
+  font-size: 28rpx; 
+  margin-left: 12rpx; 
+  opacity: 0.8; 
+}
+
+/* 饮食表单卡片 */
+.add-form-container {
+  width: 690rpx;
+  background-color: #ffffff;
+  border-radius: 28rpx;
+  padding: 40rpx 35rpx;
+  box-sizing: border-box;
+  box-shadow: 0 8rpx 24rpx rgba(0, 0, 0, 0.015);
+  margin-bottom: 35rpx;
+  border: 1rpx solid rgba(0, 0, 0, 0.01);
+}
+
+/* 表单大标题 */
+.form-title { 
+  font-size: 28rpx; 
+  font-weight: bold; 
+  color: #1f1f1f; 
+  margin-bottom: 30rpx; 
+}
+
+/* 输入表单行布局 */
+.input-group {
+  display: flex;
+  align-items: center;
+  border-bottom: 2rpx solid #f5f5f5; 
+  padding: 24rpx 0;
+  margin-bottom: 15rpx;
+}
+
+/* 输入项标签 */
+.input-label { 
+  font-size: 26rpx; 
+  color: #595959; 
+  width: 180rpx; 
+  font-weight: 500;
+}
+
+/* 选择器外框 */
+.form-picker-box {
+  flex: 1;
+}
+
+/* 选择器文本内容 */
+.form-picker-view {
+  font-size: 28rpx;
+  color: #262626;
+  font-weight: bold;
+  height: 50rpx;
+  line-height: 50rpx;
+}
+
+/* 占位符灰色文本 */
+.placeholder-color {
+  color: #bfbfbf !important;
+  font-weight: normal !important;
+}
+
+/* 重量数输入框 */
+.form-input { 
+  flex: 1; 
+  font-size: 28rpx; 
+  color: #262626; 
+  font-weight: bold;
+}
+
+/* 临时添加按钮 */
+.add-btn {
+  width: 100% !important;
+  height: 80rpx;
+  line-height: 80rpx;
+  background-color: rgba(255, 77, 79, 0.06) !important;
+  color: #ff4d4f !important;
+  font-size: 26rpx;
+  font-weight: bold;
+  border-radius: 40rpx;
+  margin-top: 25rpx;
+  border: none !important;
+}
+
+/* 临时按钮点击态 */
+.add-btn:active {
+  background-color: rgba(255, 77, 79, 0.12) !important;
+}
+
+/* 历史列表包裹器 */
+.history-list-container {
+  width: 690rpx;
+  background-color: transparent; 
+  padding: 0;
+}
+
+/* 列表大标题 */
+.list-title { 
+  font-size: 28rpx; 
+  font-weight: bold; 
+  color: #1f1f1f; 
+  margin: 10rpx 0 25rpx 10rpx; 
+}
+
+/* 滚动视图高度 */
+.food-scroll-view { 
+  max-height: 540rpx; 
+}
+
+/* 渐变流水账卡片 */
+.food-item-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  padding: 30rpx 35rpx;
+  box-sizing: border-box;
+  margin-bottom: 20rpx; 
+  border-radius: 24rpx; 
+  background: linear-gradient(135deg, #fff5f5 0%, #ffffff 50%, #fff7e6 100%);
+  box-shadow: 0 8rpx 20rpx rgba(255, 120, 117, 0.03); 
+  border: 1rpx solid rgba(255, 120, 117, 0.07); 
+  transition: all 0.2s ease;
+}
+
+/* 流水卡片点击态 */
+.food-item-row:active {
+  transform: scale(0.98);
+}
+
+/* 食物信息列布局 */
+.food-info { 
+  display: flex; 
+  flex-direction: column; 
+}
+
+/* 食物名称文本 */
+.food-name { 
+  font-size: 29rpx; 
+  color: #262626; 
+  font-weight: bold; 
+}
+
+/* 记录时间文本 */
+.food-time { 
+  font-size: 22rpx; 
+  color: #bfbfbf; 
+  margin-top: 8rpx; 
+}
+
+/* 卡路里标签容器 */
+.food-calorie-tag { 
+  display: flex; 
+  align-items: center; 
+}
+
+/* 核心能量数值 */
+.food-calorie-tag .num { 
+  font-size: 36rpx; 
+  font-weight: bold; 
+  color: #ff4d4f; 
+  font-family: "DIN Alternate", Arial;
+}
+
+/* 核心能量单位 */
+.food-calorie-tag .unit { 
+  font-size: 22rpx; 
+  color: #ff7875; 
+  margin-left: 6rpx; 
+  margin-right: 20rpx;
+  font-weight: 500;
+}
+
+/* 圆形删除小按钮 */
+.delete-icon { 
+  font-size: 18rpx; 
+  background-color: rgba(0, 0, 0, 0.03);
+  color: #8c8c8c;
+  width: 38rpx;
+  height: 38rpx;
+  line-height: 38rpx;
+  text-align: center;
+  border-radius: 50%;
+}
+
+/* 空列表兜底卡片 */
+.empty-tip { 
+  font-size: 26rpx; 
+  color: #bfbfbf; 
+  text-align: center; 
+  padding: 80rpx 0; 
+  background-color: #ffffff;
+  border-radius: 28rpx;
+  width: 100%;
+  border: 1rpx dashed #e8e8e8;
+}
+
+/* 底部固定包裹区 */
+.bottom-save-area {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  background: linear-gradient(to top, #f6f8f7 80%, rgba(246, 248, 247, 0)); 
+  padding: 30rpx 0 40rpx 0;
+  display: flex;
+  justify-content: center;
+  z-index: 99;
+}
+
+/* 固底保存大按钮 */
+.save-all-btn {
+  width: 690rpx !important;
+  height: 96rpx;
+  line-height: 96rpx;
+  background: linear-gradient(135deg, #52c41a 0%, #239e12 100%) !important; 
+  color: #ffffff !important;
+  font-size: 28rpx;
+  font-weight: bold;
+  border-radius: 48rpx;
+  box-shadow: 0 12rpx 28rpx rgba(82, 196, 26, 0.25);
+  border: none !important;
+}

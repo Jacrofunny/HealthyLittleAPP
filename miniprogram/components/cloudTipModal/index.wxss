@@ -1,0 +1,87 @@
+/* 页面底色 */
+page {
+  background-color: #f7f8fa;
+}
+
+/* 外层容器 */
+.container {
+  padding: 30rpx;
+}
+
+/* 发布表单区域 */
+.publish-box {
+  background: #ffffff;
+  border-radius: 16rpx;
+  padding: 30rpx;
+  margin-bottom: 40rpx;
+  box-shadow: 0 2rpx 12rpx rgba(0, 0, 0, 0.02);
+}
+
+.input-area {
+  width: 100%;
+  height: 140rpx;
+  font-size: 28rpx;
+  margin-bottom: 20rpx;
+}
+
+.upload-box {
+  width: 200rpx;
+  height: 200rpx;
+  background: #f2f3f5;
+  border-radius: 12rpx;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: 30rpx;
+  overflow: hidden;
+}
+
+.preview-img {
+  width: 100%;
+  height: 100%;
+}
+
+.upload-placeholder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  color: #999999;
+  font-size: 24rpx;
+}
+
+.plus-sign {
+  font-size: 60rpx;
+  line-height: 1;
+}
+
+.submit-btn {
+  width: 100%;
+  border-radius: 8rpx;
+  font-size: 30rpx;
+}
+
+/* 记录列表区域 */
+.list-header {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #333333;
+  margin-bottom: 24rpx;
+}
+
+/* 列表卡片样式 */
+.card {
+  background: linear-gradient(135deg, #ffffff 0%, #f0f4f8 100%);
+  border-radius: 16rpx;
+  padding: 24rpx;
+  display: flex;
+  margin-bottom: 24rpx;
+  box-shadow: 0 4rpx 16rpx rgba(0, 0, 0, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.8);
+}
+
+/* 卡片左侧图片 */
+.card-img {
+  width: 160rpx;
+  height: 160rpx;
+  border-radius: 12rpx; 
+}
